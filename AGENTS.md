@@ -1,4 +1,4 @@
-# Copilot / AI Agent Instructions for `ts-json-schema`
+# AI Agent Instructions for `ts-json-schema`
 
 This document provides project-specific guidance to help an AI coding agent be instantly productive in this repo.
 
