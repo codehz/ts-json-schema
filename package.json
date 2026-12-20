@@ -48,7 +48,6 @@
   "devDependencies": {
     "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {
@@ -59,13 +58,5 @@
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs"
     }
-  },
-  "lint-staged": {
-    "*.{ts,js,json,md}": [
-      "bun fmt"
-    ],
-    "*.{ts,js}": [
-      "bun lint --fix"
-    ]
   }
 }
