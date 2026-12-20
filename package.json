@@ -46,9 +46,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
+    "lint-staged": "^17.7.1",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {
