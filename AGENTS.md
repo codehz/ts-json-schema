@@ -18,7 +18,7 @@ Key files
 Developer workflows / commands
 
 - Install: `bun i` (project uses Bun, dev dependencies include `typescript`).
-- Type-check: `bunx tsc --noEmit` (script: `typecheck`).
+- Type-check: `bun check`.
 - Build: `bun run build`. Uses `bun build` with `--dts` to bundle ESM and emit declaration files.
 - Local test run: `bun test`. Tests create a real `API` / `Program` from `typescript/async` and dispose both.
 
@@ -35,7 +35,7 @@ Project patterns & conventions (code-level)
 When editing `src/compiler.ts` for new TypeScript features
 
 - Update README: If you add support for new type features, include an example input TypeScript interface + expected JSON Schema output in `README.md`.
-- Add tests: Create unit tests to assert the expected schema for new features. Pick a test runner and add to package scripts.
+- Add tests: Create unit tests to assert the expected schema for new features. Run them with `bun test`.
 - Follow existing patterns: Use `extractJSDocTags`, `applyJSDocTags`, and `getDescription` helpers to set schema metadata.
 - Performance & recursion: `compile` is recursive; if adding more complex types (e.g. recursive types), add cycle detection or depth limits to prevent infinite recursion.
 
@@ -50,7 +50,7 @@ Suggested PR checklist for AI agents
 1. Add a focused unit test for the change (or a manual example in README if test harness not configured).
 2. Update the README usage example when behavior changes or new features are added.
 3. Add or update TypeScript types when the JSON Schema structure changes.
-4. Run `bunx tsc --noEmit` and `bun run build` before opening a PR.
+4. Run `bun check` and `bun run build` before opening a PR.
 
 Examples
 
