@@ -2,13 +2,7 @@
  * JSON Schema type definition
  */
 export type JSONSchemaType =
-  | 'string'
-  | 'number'
-  | 'integer'
-  | 'boolean'
-  | 'object'
-  | 'array'
-  | 'null';
+  'string' | 'number' | 'integer' | 'boolean' | 'object' | 'array' | 'null';
 
 export interface JSONSchema {
   type?: JSONSchemaType | JSONSchemaType[];

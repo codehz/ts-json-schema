@@ -27,10 +27,10 @@
     "prepack": "bun run build",
     "prepare": "bunx husky || exit 0",
     "test": "bun test",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
   },
   "repository": {
     "type": "git",
@@ -51,8 +51,6 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "mcp-bun": "^1.3.0",
-    "oxlint": "^1.82.0",
-    "prettier": "^3.7.4",
     "tsdown": "^0.17.2",
     "typescript": "7.1.0-beta"
   },
@@ -67,10 +65,10 @@
   },
   "lint-staged": {
     "*.{ts,js,json,md}": [
-      "prettier --write"
+      "bun fmt"
     ],
     "*.{ts,js}": [
-      "oxlint --fix"
+      "bun lint --fix"
     ]
   }
 }

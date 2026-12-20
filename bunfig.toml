@@ -1,0 +1,11 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+useTabs = false
+semi = true
+singleQuote = true
+trailingComma = "es5"
+ignorePatterns = ["node_modules", "dist", "*.log"]
+
+[lint]
+ignorePatterns = ["node_modules", "dist"]
