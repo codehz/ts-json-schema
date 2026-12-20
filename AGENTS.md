@@ -6,20 +6,20 @@ Big-picture
 
 - Source lives in `src/` (`compiler.ts`, `utils.ts`, `types.ts`, `index.ts`).
 - Purpose: Convert a TypeScript 7.1 `Type` from `typescript/async` into JSON Schema using `await compile(type, checker)`.
-- Build: Compiled with `tsdown` into ESM + DTS according to `tsdown.config.ts` and `tsconfig.build.json`. There is no CJS build; `typescript/async` is ESM-only.
+- Build: Compiled with Bun's built-in bundler and `--dts` into ESM + DTS. There is no CJS build; `typescript/async` is ESM-only.
 
 Key files
 
 - `src/compiler.ts` — Implementation. Focus here for features and bug fixes.
 - `README.md` — Usage examples and supported JSDoc tags. Use as the authoritative sample and to include examples in PRs.
-- `tsdown.config.ts`, `tsconfig.build.json`, `tsconfig.json` — Build & type-check configuration.
+- `tsconfig.json` — Type-check configuration.
 - `package.json` — Build & dev scripts (see section below).
 
 Developer workflows / commands
 
-- Install: `bun i` (project uses Bun, dev dependencies include `tsdown` and `typescript`).
+- Install: `bun i` (project uses Bun, dev dependencies include `typescript`).
 - Type-check: `bunx tsc --noEmit` (script: `typecheck`).
-- Build: `bunx tsdown -c tsdown.config.ts` (script: `build`). Declarations use `dts.tsgo` because TypeScript 7 has no legacy compiler API. That requires devDependency `@typescript/native-preview` aliased to the same `typescript` version.
+- Build: `bun run build`. Uses `bun build` with `--dts` to bundle ESM and emit declaration files.
 - Local test run: `bun test`. Tests create a real `API` / `Program` from `typescript/async` and dispose both.
 
 Project patterns & conventions (code-level)
@@ -50,7 +50,7 @@ Suggested PR checklist for AI agents
 1. Add a focused unit test for the change (or a manual example in README if test harness not configured).
 2. Update the README usage example when behavior changes or new features are added.
 3. Add or update TypeScript types when the JSON Schema structure changes.
-4. Run `bunx tsc --noEmit` and `bunx tsdown -c tsdown.config.ts` before opening a PR.
+4. Run `bunx tsc --noEmit` and `bun run build` before opening a PR.
 
 Examples
 
