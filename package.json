@@ -1,6 +1,6 @@
 {
   "name": "@codehz/ts-json-schema",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "将 TypeScript 类型转换为 JSON Schema 的简单工具（基于 TypeScript Compiler API）",
   "module": "dist/index.mjs",
   "types": "dist/index.d.mts",

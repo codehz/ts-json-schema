@@ -17,7 +17,7 @@
 
 ## 安装
 
-> 本项目将 `typescript@^7.1.2` 作为 `peerDependency`。类型查询走 `typescript/async`（仅 ESM），`compile` 是异步的。本包同样只提供 ESM，没有 `require` 入口。
+> 本项目依赖 `typescript@^7.1.2`。类型查询走 `typescript/async`（仅 ESM），`compile` 是异步的。本包同样只提供 ESM，没有 `require` 入口。
 
 使用 bun:
 
